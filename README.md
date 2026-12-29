@@ -1,35 +1,34 @@
-# 🚀 Full Stack Engineer Portfolio
+# Full Stack Engineer Portfolio — Solid edition
 
-A blazing-fast, mobile-first portfolio built with **TanStack Start** and **SolidJS**.
+The **Solid.js edition** of a multi-engine portfolio: the same design, content and themes are built in three engines (Astro, Solid, Vanilla TypeScript) and measured side by side on a live metrics dashboard.
 
-## 🛠 Tech Stack
-- **Framework:** TanStack Start (SSR, File-based routing)
-- **UI Library:** SolidJS (Fine-grained reactivity, no VDOM)
-- **Styling:** SCSS + CSS View Transitions API (Native browser animations)
-- **Icons:** Lucide / Custom SVG logos
+> Status: planning. Development happens in the private monorepo (`apps/solid`); this repository is the public home of the Solid edition and will mirror it once the monorepo goes public.
 
-## ✨ Features
-- **Bento Grid Design:** Modern, scannable layout.
-- **App-like Feel:** Cross-document transitions using the native View Transitions API.
-- **SEO Optimized:** SSR-rendered meta tags and semantic HTML.
-- **100% Lighthouse Score Target:** Minimal JS payload.
+## What changed since the first plan
 
-## 📦 Installation & Setup
+| Before | Now | Why |
+|---|---|---|
+| TanStack Start (SSR) | `solid-js` + build-time **prerender** of every route to static HTML | Dependency budget: `solid-js` is the only runtime dependency allowed; static HTML keeps SEO and LCP at their best |
+| SCSS | Modern CSS only (nesting, `@layer`, `@property`, custom properties) | No Sass toolchain; shared design tokens across all three engines |
+| Lucide icons | Hand-made inline SVG | Zero icon dependencies |
+| One theme + dark mode | 5 theme settings × light/dark = 10 themes | Shared token contract, runtime switch without layout shift |
 
-1. Clone the repository:
-    git clone <repo-url>
-    cd portfolio
+Build tooling for Solid's JSX compiler (e.g. `vite-plugin-solid`) needs its own architecture decision record because of its transitive dependency count.
 
-2. Install dependencies:
-    npm install
+## Features (shared with the other editions)
 
-3. Run the development server:
-    npm run dev
+- Bento-grid home with a cursor-reveal hero (masked layer follows the pointer; off on touch and under reduced motion).
+- Projects as case studies, and scrollytelling articles in Ukrainian and English.
+- Cross-document View Transitions and scroll-driven animations, with `prefers-reduced-motion` alternatives.
+- Reading progress and end-of-article achievements (stored locally, announced to screen readers).
+- Cooperation request form with GDPR-grade consent; first-party, cookieless analytics.
 
-4. Open http://localhost:3000 to view it in the browser.
+## Quality bar
 
-## 📁 Project Structure
-- /app/routes/ - TanStack file-based routes
-- /app/components/ - Reusable SolidJS components (e.g., HeroGrid.tsx, TechCard.tsx)
-- /app/styles/ - Global SCSS and view transition rules
-- /app/data/ - JSON or TypeScript files holding resume data
+- WCAG 2.2 AA: zero serious or critical axe violations in every theme.
+- Lighthouse (mobile): Performance ≥ 90 (target 95), Accessibility 100, SEO 100.
+- Core Web Vitals "good": LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms. JS ≤ 30 KB gzip per page.
+
+## License
+
+Proprietary — see [LICENSE.md](LICENSE.md).
